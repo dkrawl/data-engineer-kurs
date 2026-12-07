@@ -38,4 +38,3 @@ Ocekivani podaci:
 - broj dostava i procenat zakasnelih dostava po regionima i kurirskim sluzbama
 
 Podaci u ovoj semi su agregirani tako da odgovaraju na poslovna pitanja.
- i analitički obrađenih podataka. Time se poboljšavaju kvalitet podataka, preglednost procesa i mogućnost ponovne upotrebe podataka u različitim analitičkim zadacima.
