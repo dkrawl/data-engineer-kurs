@@ -1,0 +1,127 @@
+version: 2
+
+models:
+  - name: fact_mesecne_dostave_po_zoni
+    description: >
+      Tabela predstavlja mesecni pregled dostava po pickup zoni. Jedan red predstavlja
+      jednu kombinaciju meseca i zone.
+      Model je incremental, sto znaci da pri narednim pokretanjima obradjuje podatke za najnoviji mesec
+      i nove podatke.
+
+    columns:
+      - name: mesec_key
+        description: >
+          Mesec dostave u formatu YYYY-MM.
+
+      - name: zona_key
+        description: >
+          Identifikator pickup zone.
+
+      - name: broj_dostava
+        description: >
+          Ukupan broj dostava u datom mesecu i pickup zoni.
+          Merna jedinica: broj dostava.
+
+      - name: ukupna_udaljenost_km
+        description: >
+          Ukupna udaljenost u datom mesecu i pickup zoni.
+          Merna jedinica: kilometri.
+
+      - name: prosecna_udaljenost_km
+        description: >
+          Prosecna udaljenost dostave u datom mesecu i pickup zoni.
+          Merna jedinica: kilometri.
+
+  - name: agg_dostave_po_nacinu_placanja
+    description: >
+      Agregirani pregled dostava po nacinu placanja.
+      Jedan red predstavlja jedan nacin placanja.
+
+    columns:
+      - name: payment_type
+        description: >
+          Identifikator nacina placanja.
+
+      - name: broj_dostava
+        description: >
+          Ukupan broj dostava za dati nacin placanja.
+          Merna jedinica: broj dostava.
+
+      - name: ukupna_vrednost
+        description: >
+          Ukupna vrednost dostava za dati nacin placanja.
+          Merna jedinica: order_value vrednost
+
+      - name: prosecna_vrednost_dostave
+        description: >
+          Prosecna vrednost jedne dostave za dati nacin placanja.
+          Merna jedinica: order_value vrednost
+
+      - name: procenat_u_ukupnom_broju
+        description: >
+          Procenat dostava za dati nacin placanja u ukupnom broju dostava.
+          Merna jedinica: procenat
+
+  - name: agg_vrednost_po_sluzbi
+    description: >
+      Agregirani pregled broja dostava i naplacenih iznosa po
+      kurirskoj sluzbi. Jedan red predstavlja jednu kurirsku sluzbu.
+      Prikazuje i broj dostava za svaku od tri zone definisane
+      u Jinja listi na pocetku modela.
+
+    columns:
+      - name: naziv
+        description: >
+          Naziv kurirske sluzbe.
+
+      - name: broj_dostava
+        description: >
+          Ukupan broj dostava za datu kurirsku sluzbb.
+          Merna jedinica: broj dostava.
+
+      - name: ukupno_naplaceno
+        description: >
+          Ukupan naplaceni iznos koji je obavila data kurirska sluzba.
+          Merna jedinica: delivery_fee vrednost
+
+
+      - name: zona_1
+        description: >
+          Broj dostava kurirske sluzbe u prvoj zoni.
+          Merna jedinica: broj dostava.
+
+      - name: zona_2
+        description: >
+          Broj dostava kurirske sluzbe u drugoj zoni.
+          Merna jedinica: broj dostava.
+
+      - name: zona_3
+        description: >
+          Broj dostava kurirske sluzbe u trecoj zoni.
+          Merna jedinica: broj dostava.
+
+  - name: agg_dostave_po_zoni
+    description: >
+      Agregirani pregled dostava po pickup zoni. Jedan red predstavlja jednu pickup zonu.
+      Ako je vrednost promenljive samo_skupi_paketi true onda ce prikazivati
+      sve dostave cija je vrednost order_value veca od 1000.
+
+    columns:
+      - name: zona_key
+        description: >
+          Identifikator pickup zone.
+
+      - name: broj_dostava
+        description: >
+          Broj dostava u datoj pickup zoni.
+          Merna jedinica: broj dostava.
+
+      - name: prosecna_vrednost_dostave
+        description: >
+          Prosecna vrednost dostave u datoj pickup zoni.
+          Merna jedinica: order_value vrednost
+
+      - name: prosecno_trajanje_min
+        description: >
+          Prosecno trajanje dostave u datoj pickup zoni.
+          Merna jedinica: minuti.
